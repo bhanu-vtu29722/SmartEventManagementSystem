@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${event.id == null ? 'Add Event' : 'Edit Event'}">Event Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus Admin Space</div>
+        <nav>
+            <a th:href="@{/admin/dashboard}">Back to Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <h1 th:text="${event.id == null ? 'Add New Event' : 'Edit Event'}">Event Form</h1>
+            
+            <form th:action="@{/admin/events/save}" th:object="${event}" method="post">
+                <input type="hidden" th:field="*{id}" />
+                <input type="hidden" th:field="*{availableSeats}" th:if="${event.id != null}" />
+                
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="title">Event Title *</label>
+                        <input type="text" id="title" th:field="*{title}" class="form-control" required>
+                        <span class="error-text" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventType">Event Type *</label>
+                        <input type="text" id="eventType" th:field="*{eventType}" class="form-control" placeholder="Workshop, Seminar, etc." required>
+                        <span class="error-text" th:if="${#fields.hasErrors('eventType')}" th:errors="*{eventType}"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <input type="text" id="department" th:field="*{department}" class="form-control" required>
+                        <span class="error-text" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="venue">Venue *</label>
+                        <input type="text" id="venue" th:field="*{venue}" class="form-control" required>
+                        <span class="error-text" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDate">Date *</label>
+                        <input type="date" id="eventDate" th:field="*{eventDate}" class="form-control" required>
+                        <span class="error-text" th:if="${#fields.hasErrors('eventDate')}" th:errors="*{eventDate}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventTime">Time *</label>
+                        <input type="time" id="eventTime" th:field="*{eventTime}" class="form-control" required>
+                        <span class="error-text" th:if="${#fields.hasErrors('eventTime')}" th:errors="*{eventTime}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Total Capacity *</label>
+                        <input type="number" id="capacity" th:field="*{capacity}" class="form-control" min="1" required>
+                        <span class="error-text" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" th:field="*{description}" rows="5" class="form-control" required></textarea>
+                    <span class="error-text" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                </div>
+                
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                
+                <button type="submit" class="btn btn-primary">Save Event</button>
+                <a th:href="@{/admin/dashboard}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

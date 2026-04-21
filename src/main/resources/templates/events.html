@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Events</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus</div>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/events}">Browse Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/student/dashboard}">My Events</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>All Upcoming Events</h1>
+        
+        <form th:action="@{/events}" method="get" class="form-group" style="padding: 1rem; background: var(--card-bg); border-radius: 8px;">
+            <label>Filter by Department:</label>
+            <input type="text" name="department" class="form-control" placeholder="e.g. Computer Science" style="width:300px; display:inline-block;">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+
+        <div class="grid">
+            <div th:each="event : ${events}" class="card">
+                <h3 th:text="${event.title}">Event Title</h3>
+                <p><strong>Date:</strong> <span th:text="${event.eventDate}"></span></p>
+                <p><strong>Type:</strong> <span th:text="${event.eventType}"></span></p>
+                <p><strong>Dept:</strong> <span th:text="${event.department}"></span></p>
+                <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-primary">View Details & Register</a>
+            </div>
+            <div th:if="${#lists.isEmpty(events)}">
+                <p>No events found matching your criteria.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

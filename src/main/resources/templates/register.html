@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus</div>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/events}">Browse Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/student/dashboard}">My Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/admin}">Admin Login</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin/dashboard}">Admin Dashboard</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin/logout}">Logout</a>
+            <!-- If student session exists -->
+            <a th:if="${session.loggedInEmail != null}" th:href="@{/student/logout}" style="color:var(--danger-color);">Sign Out</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 600px; margin-top: 4rem;">
+        <div class="card">
+            <h2 style="text-align: center; color: var(--primary-color);">Confirm Registration</h2>
+            
+            <div style="background: rgba(14, 165, 233, 0.1); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border: 1px solid rgba(14, 165, 233, 0.2);">
+                <h3 th:text="${event.title}" style="margin-top:0;"></h3>
+                <p><strong>Date & Time:</strong> <span th:text="${event.eventDate}"></span> at <span th:text="${event.eventTime}"></span></p>
+                <p><strong>Venue:</strong> <span th:text="${event.venue}"></span></p>
+            </div>
+            
+            <p>You are logged in as <strong><span th:text="${student.name}"></span></strong> (<span th:text="${student.email}"></span>).</p>
+            <p>Click below to finalize your registration for this event.</p>
+            
+            <form th:action="@{/student/register/{eventId}(eventId=${event.id})}" method="post" style="margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">1-Click Register</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <a th:href="@{/events/{id}(id=${event.id})}">Cancel & Go Back</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus</div>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/events}">Browse Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/student/dashboard}">My Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/admin}">Admin Login</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin/dashboard}">Admin Dashboard</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin/logout}">Logout</a>
+            <!-- If student session exists -->
+            <a th:if="${session.loggedInEmail != null}" th:href="@{/student/logout}" style="color:var(--danger-color);">Sign Out</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 500px; margin-top: 4rem;">
+        <div class="card">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Create Account</h2>
+            
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+            
+            <form th:action="@{/student/signup}" th:object="${student}" method="post">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" th:field="*{name}" class="form-control" placeholder="Jane Doe" required/>
+                    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error-text"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>University Email</label>
+                    <input type="email" th:field="*{email}" class="form-control" placeholder="jane@student.edu.com" required/>
+                    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-text"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" th:field="*{password}" class="form-control" placeholder="Secure Password" required/>
+                    <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-text"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Department</label>
+                    <select th:field="*{department}" class="form-control" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Business Administration">Business Administration</option>
+                    </select>
+                    <span th:if="${#fields.hasErrors('department')}" th:errors="*{department}" class="error-text"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Year of Study</label>
+                    <select th:field="*{year}" class="form-control" required>
+                        <option value="">-- Select Year --</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                        <option value="4">Fourth Year</option>
+                    </select>
+                    <span th:if="${#fields.hasErrors('year')}" th:errors="*{year}" class="error-text"></span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign Up</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 2rem;">
+                Already have an account? <a th:href="@{/student/signin}">Sign In here</a>.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

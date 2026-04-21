@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Error - Smart Campus</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus</div>
+        <nav>
+            <a th:href="@{/}">Home</a>
+        </nav>
+    </header>
+
+    <div class="container" style="text-align: center; margin-top: 5rem;">
+        <h1 style="color: var(--danger-color); font-size: 3rem;">Oops! Something went wrong.</h1>
+        
+        <p th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}" style="display: inline-block; text-align: left;"></p>
+        <p th:unless="${errorMessage}" class="alert alert-danger" style="display: inline-block;">An unexpected error occurred on the server.</p>
+        
+        <br><br>
+        <a th:href="@{/}" class="btn btn-primary" style="padding: 1rem 2rem;">Return to Homepage</a>
+    </div>
+</body>
+</html>

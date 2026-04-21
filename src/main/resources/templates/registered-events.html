@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>My Registered Events</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus</div>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/events}">Browse Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/student/dashboard}">My Events</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/admin}">Admin Login</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin/dashboard}">Admin Dashboard</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin/logout}">Logout</a>
+            <!-- If student session exists -->
+            <a th:if="${session.loggedInEmail != null}" th:href="@{/student/logout}" style="color:var(--danger-color);">Sign Out</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+        
+        <h1>Welcome, <span th:text="${student.name}"></span></h1>
+        <p>Email: <span th:text="${student.email}"></span> | Dept: <span th:text="${student.department}"></span></p>
+        
+        <div class="card" style="margin-top: 2rem;">
+            <h2>My Registrations</h2>
+            
+            <div th:if="${#lists.isEmpty(registrations)}">
+                <p>You haven't registered for any events yet.</p>
+                <a th:href="@{/events}" class="btn btn-primary">Browse Events</a>
+            </div>
+            
+            <div th:unless="${#lists.isEmpty(registrations)}" class="grid">
+                <div th:each="reg : ${registrations}" class="ticket">
+                    <div class="ticket-header">
+                        <h3 th:text="${reg.event.title}" style="color: white; margin-bottom: 0;"></h3>
+                        <p style="margin: 0; font-size: 0.85rem; opacity: 0.8;">Smart Campus Admissions</p>
+                    </div>
+                    <div class="ticket-body">
+                        <p><strong>Date & Time:</strong><br/> <span th:text="${reg.event.eventDate}"></span> at <span th:text="${reg.event.eventTime}"></span></p>
+                        <p><strong>Venue:</strong><br/> <span th:text="${reg.event.venue}"></span></p>
+                        <div class="ticket-barcode"></div>
+                        <p style="text-align: center; font-size: 0.75rem; letter-spacing: 5px; margin-top: 5px; font-family: monospace;" th:text="${reg.id} + 'X' + ${reg.event.id} + 'XX89A'"></p>
+                        <div style="display: flex; gap: 10px; margin-top: 15px; justify-content: space-between;">
+                            <a th:href="@{/student/feedback/{id}(id=${reg.event.id}, email=${student.email})}" class="btn btn-secondary" style="flex: 1; padding: 0.5rem; font-size: 0.85rem;">Feedback</a>
+                            <form th:action="@{/student/cancel/{registrationId}(registrationId=${reg.id})}" method="post" style="flex: 1; margin: 0;">
+                                <input type="hidden" name="email" th:value="${student.email}" />
+                                <button type="submit" class="btn btn-danger" style="width: 100%; padding: 0.5rem; font-size: 0.85rem;" title="Cancel Registration" onclick="return confirm('Are you sure you want to cancel your registration? Your seat will be released.');">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

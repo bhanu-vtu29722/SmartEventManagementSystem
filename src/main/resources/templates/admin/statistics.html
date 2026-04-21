@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Statistics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="brand">Smart Campus Admin Space</div>
+        <nav>
+            <a th:href="@{/admin/dashboard}">Back to Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Event Statistics</h1>
+        
+        <div class="grid" style="margin-bottom: 2rem;">
+            <div class="card" style="text-align: center;">
+                <h3>Total Events</h3>
+                <h1 style="font-size: 4rem; color: var(--primary-color); margin: 0;" th:text="${totalEvents}">0</h1>
+            </div>
+            
+            <div class="card" style="text-align: center;">
+                <h3>Total Registrations</h3>
+                <h1 style="font-size: 4rem; color: var(--secondary-color); margin: 0;" th:text="${totalRegistrations}">0</h1>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Most Popular Events</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Event Title</th>
+                        <th>Department</th>
+                        <th>Total Registrations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row, stat : ${popularEvents}">
+                        <!-- row[0] is Event, row[1] is count -->
+                        <td th:text="${stat.count}"></td>
+                        <td th:text="${row[0].title}"></td>
+                        <td th:text="${row[0].department}"></td>
+                        <td><strong th:text="${row[1]}"></strong></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(popularEvents)}">
+                        <td colspan="4" style="text-align: center;">No registration data available yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
